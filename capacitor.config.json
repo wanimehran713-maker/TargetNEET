@@ -1,5 +1,5 @@
 {
   "appId": "com.targetneet.quiz",
-  "appName": "TARGET NEET QUESTIONS",
-  "webDir": "www"
+  "appName": "TARGET NEET",
+  "webDir": "dist"
 }

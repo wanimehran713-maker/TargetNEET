@@ -1,0 +1,140 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d19;
+  color: #f8fafc;
+  font-family: Arial, sans-serif;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  color: white;
+  font-size: 15px;
+}
+
+.container {
+  max-width: 520px;
+  margin: auto;
+  padding: 20px;
+  padding-bottom: 45px;
+}
+
+.header {
+  text-align: center;
+  padding: 35px 10px 25px;
+}
+
+.logo {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 1px;
+}
+
+.tagline {
+  color: #60a5fa;
+  font-weight: bold;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-top: 12px;
+}
+
+.section-title {
+  color: #94a3b8;
+  font-size: 13px;
+  margin: 20px 0 12px;
+}
+
+.subjects {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+}
+
+.subject {
+  padding: 20px 5px;
+  border-radius: 14px;
+  font-weight: bold;
+  background: #142238;
+}
+
+.subject span {
+  display: block;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.card {
+  background: #111c30;
+  border: 1px solid #263752;
+  padding: 20px;
+  border-radius: 16px;
+  margin-top: 18px;
+}
+
+.primary {
+  background: #2563eb;
+  padding: 15px;
+  border-radius: 12px;
+  width: 100%;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+.secondary {
+  background: #1e293b;
+  padding: 14px;
+  border-radius: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.option {
+  display: block;
+  width: 100%;
+  background: #1b2940;
+  border: 1px solid #34445d;
+  padding: 15px;
+  margin-top: 10px;
+  text-align: left;
+  border-radius: 10px;
+}
+
+.option.correct { background: #166534; }
+.option.wrong { background: #991b1b; }
+
+.muted {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.hidden { display: none !important; }
+
+.bottom {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 30px;
+  border-top: 1px solid #263752;
+  padding-top: 18px;
+  color: #94a3b8;
+}
+
+.bottom button {
+  background: transparent;
+  color: #94a3b8;
+  font-size: 12px;
+}

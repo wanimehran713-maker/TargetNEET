@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">TARGET NEET</string>
+    <string name="title_activity_main">TARGET NEET</string>
+    <string name="package_name">com.targetneet.quiz</string>
+    <string name="custom_url_scheme">com.targetneet.quiz</string>
+</resources>
