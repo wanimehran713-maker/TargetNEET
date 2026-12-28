@@ -1,307 +1,261 @@
 import { Share } from '@capacitor/share';
-import { Capacitor } from '@capacitor/core';
 import './style.css';
 
-const RELEASE_URL =
-'https://github.com/wanimehran713-maker/TargetNEET/releases/latest/download/app-debug.apk';
+const questions = [
+  // PHYSICS
+  {
+    subject: 'Physics', chapter: 'Units and Measurements',
+    q: 'What is the SI unit of force?',
+    o: ['Joule', 'Newton', 'Watt', 'Pascal'], a: 1,
+    e: 'The SI unit of force is Newton (N).'
+  },
+  {
+    subject: 'Physics', chapter: 'Units and Measurements',
+    q: 'How many significant figures are present in 0.00520?',
+    o: ['2', '3', '4', '5'], a: 1,
+    e: 'The significant figures are 5, 2 and the final 0.'
+  },
+  {
+    subject: 'Physics', chapter: 'Motion in a Straight Line',
+    q: 'The slope of a displacement-time graph represents:',
+    o: ['Acceleration', 'Velocity', 'Force', 'Momentum'], a: 1,
+    e: 'The slope of a displacement-time graph gives velocity.'
+  },
+  {
+    subject: 'Physics', chapter: 'Motion in a Straight Line',
+    q: 'What is the SI unit of acceleration?',
+    o: ['m/s', 'm/s²', 'km/h', 'm²/s'], a: 1,
+    e: 'Acceleration is the rate of change of velocity, measured in m/s².'
+  },
+  {
+    subject: 'Physics', chapter: 'Laws of Motion',
+    q: 'Newton’s first law is also known as the law of:',
+    o: ['Momentum', 'Inertia', 'Acceleration', 'Gravitation'], a: 1,
+    e: 'Newton’s first law describes the property of inertia.'
+  },
 
-const questions = {
-  Biology: [
-    {
-      q: "Which organelle is known as the powerhouse of the cell?",
-      o: ["Nucleus", "Mitochondria", "Ribosome", "Golgi body"],
-      a: 1,
-      e: "Mitochondria produce most of the ATP used by the cell."
-    },
-    {
-      q: "The functional unit of the kidney is:",
-      o: ["Neuron", "Nephron", "Alveolus", "Villus"],
-      a: 1,
-      e: "The nephron is the structural and functional unit of the kidney."
-    },
-    {
-      q: "Which pigment is essential for photosynthesis?",
-      o: ["Haemoglobin", "Melanin", "Chlorophyll", "Keratin"],
-      a: 2,
-      e: "Chlorophyll absorbs light energy for photosynthesis."
-    }
-  ],
-  Physics: [
-    {
-      q: "What is the SI unit of force?",
-      o: ["Joule", "Newton", "Watt", "Pascal"],
-      a: 1,
-      e: "Force is measured in Newton (N)."
-    },
-    {
-      q: "The dimensional formula of velocity is:",
-      o: ["LT⁻¹", "LT⁻²", "MLT⁻¹", "ML²T⁻²"],
-      a: 0,
-      e: "Velocity is displacement divided by time."
-    },
-    {
-      q: "Which law explains inertia?",
-      o: ["Newton's first law", "Second law", "Third law", "Law of gravitation"],
-      a: 0,
-      e: "Newton's first law is also called the law of inertia."
-    }
-  ],
-  Chemistry: [
-    {
-      q: "What is the atomic number of oxygen?",
-      o: ["6", "7", "8", "16"],
-      a: 2,
-      e: "Oxygen has 8 protons, so its atomic number is 8."
-    },
-    {
-      q: "Which bond involves sharing of electron pairs?",
-      o: ["Ionic", "Covalent", "Metallic", "Hydrogen"],
-      a: 1,
-      e: "A covalent bond forms when atoms share electron pairs."
-    },
-    {
-      q: "The pH of neutral water at 25°C is:",
-      o: ["0", "5", "7", "14"],
-      a: 2,
-      e: "Pure water has a pH of 7 at 25°C."
-    }
-  ]
-};
+  // CHEMISTRY
+  {
+    subject: 'Chemistry', chapter: 'Some Basic Concepts',
+    q: 'One mole of a substance contains:',
+    o: ['6.022 × 10²³ entities', '3.14 × 10²³ entities', '1.66 × 10⁻²⁴ entities', '6.022 × 10²⁰ entities'], a: 0,
+    e: 'One mole contains Avogadro’s number, approximately 6.022 × 10²³ entities.'
+  },
+  {
+    subject: 'Chemistry', chapter: 'Some Basic Concepts',
+    q: 'The SI unit of amount of substance is:',
+    o: ['Gram', 'Kilogram', 'Mole', 'Litre'], a: 2,
+    e: 'The SI base unit of amount of substance is mole.'
+  },
+  {
+    subject: 'Chemistry', chapter: 'Structure of Atom',
+    q: 'Who discovered the electron?',
+    o: ['Rutherford', 'J. J. Thomson', 'Bohr', 'Chadwick'], a: 1,
+    e: 'J. J. Thomson discovered the electron through cathode ray experiments.'
+  },
+  {
+    subject: 'Chemistry', chapter: 'Structure of Atom',
+    q: 'The maximum number of electrons in the third shell is:',
+    o: ['8', '18', '32', '2'], a: 1,
+    e: 'The maximum number is given by 2n². For n = 3, it is 18.'
+  },
+  {
+    subject: 'Chemistry', chapter: 'Classification of Elements',
+    q: 'The modern periodic law is based on:',
+    o: ['Atomic mass', 'Atomic number', 'Neutron number', 'Valency only'], a: 1,
+    e: 'Modern periodic law is based on the atomic number of elements.'
+  },
 
-let subject = "Biology";
-let index = 0;
-let score = 0;
-let locked = false;
-let timer;
-let time = 60;
-
-document.querySelector('#app').innerHTML = `
-<div class="container">
-  <header class="header">
-    <div class="logo">🎓</div>
-    <h1>TARGET NEET</h1>
-    <div class="tagline">bhai ne bola karne ka tou karne ka</div>
-    <div class="subtitle">YOUR NEET PREPARATION COMPANION</div>
-  </header>
-
-  <section id="home">
-    <div class="section-title">SELECT YOUR SUBJECT</div>
-    <div class="subjects">
-      <button class="subject" data-sub="Biology">
-        <span>🌿</span>Biology
-      </button>
-      <button class="subject" data-sub="Physics">
-        <span>⚛️</span>Physics
-      </button>
-      <button class="subject" data-sub="Chemistry">
-        <span>🧪</span>Chemistry
-      </button>
-    </div>
-
-    <div class="card">
-      <h3>NEET MOCK TEST</h3>
-      <p class="muted">Practice MCQs and improve your preparation.</p>
-      <button class="primary" id="start">START QUIZ</button>
-    </div>
-
-    <div class="card">
-      <h3>📢 Share TARGET NEET</h3>
-      <p class="muted">Invite your friends to prepare together.</p>
-      <button class="primary" id="share">↗ SHARE APP</button>
-    </div>
-
-    <div class="card">
-      <h3>About TARGET NEET</h3>
-      <p class="muted">Your companion for Biology, Physics and Chemistry practice.</p>
-    </div>
-  </section>
-
-  <section id="quiz" class="hidden">
-    <div class="card">
-      <div id="subjectName"></div>
-      <h3 id="question"></h3>
-      <p class="muted">Time remaining: <b id="time">60</b> seconds</p>
-      <div id="options"></div>
-      <p id="feedback"></p>
-      <p class="muted" id="explanation"></p>
-      <button class="primary hidden" id="next">NEXT QUESTION</button>
-    </div>
-  </section>
-
-  <section id="result" class="hidden">
-    <div class="card" style="text-align:center">
-      <h2>QUIZ COMPLETED</h2>
-      <div style="font-size:48px" id="score"></div>
-      <h3 id="percentage"></h3>
-      <p class="muted" id="message"></p>
-      <button class="primary" id="again">TRY AGAIN</button>
-      <button class="secondary" id="homeBtn">HOME</button>
-      <button class="secondary" id="shareResult">SHARE RESULT</button>
-    </div>
-  </section>
-
-  <nav class="bottom">
-    <button id="navHome">⌂<br>Home</button>
-    <button id="navQuiz">▤<br>Quiz</button>
-    <button id="navShare">↗<br>Share</button>
-  </nav>
-</div>
-`;
-
-const $ = id => document.getElementById(id);
-
-async function shareApp() {
-  const text = "Join me on TARGET NEET! bhai ne bola karne ka tou karne ka";
-
-  try {
-    if (Capacitor.isNativePlatform()) {
-      await Share.share({
-        title: "TARGET NEET",
-        text: text,
-        url: RELEASE_URL,
-        dialogTitle: "Share TARGET NEET"
-      });
-    } else if (navigator.share) {
-      await navigator.share({
-        title: "TARGET NEET",
-        text,
-        url: RELEASE_URL
-      });
-    } else {
-      await navigator.clipboard.writeText(
-        text + "\n" + RELEASE_URL
-      );
-      alert("Share link copied!");
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") {
-      alert("Unable to share. Please try again.");
-    }
+  // BIOLOGY
+  {
+    subject: 'Biology', chapter: 'The Living World',
+    q: 'Who is known as the father of taxonomy?',
+    o: ['Charles Darwin', 'Carolus Linnaeus', 'Aristotle', 'Whittaker'], a: 1,
+    e: 'Carolus Linnaeus is known as the father of taxonomy.'
+  },
+  {
+    subject: 'Biology', chapter: 'The Living World',
+    q: 'The scientific name of mango is:',
+    o: ['Solanum tuberosum', 'Mangifera indica', 'Panthera leo', 'Oryza sativa'], a: 1,
+    e: 'The scientific name of mango is Mangifera indica.'
+  },
+  {
+    subject: 'Biology', chapter: 'Biological Classification',
+    q: 'The five-kingdom classification was proposed by:',
+    o: ['Linnaeus', 'R. H. Whittaker', 'Haeckel', 'Aristotle'], a: 1,
+    e: 'R. H. Whittaker proposed the five-kingdom classification in 1969.'
+  },
+  {
+    subject: 'Biology', chapter: 'Cell: The Unit of Life',
+    q: 'Which organelle is known as the powerhouse of the cell?',
+    o: ['Ribosome', 'Golgi apparatus', 'Mitochondrion', 'Lysosome'], a: 2,
+    e: 'Mitochondria produce most of the ATP used by the cell.'
+  },
+  {
+    subject: 'Biology', chapter: 'Cell: The Unit of Life',
+    q: 'Which structure controls the activities of a eukaryotic cell?',
+    o: ['Cell wall', 'Nucleus', 'Vacuole', 'Ribosome'], a: 1,
+    e: 'The nucleus contains genetic material and regulates cell activities.'
   }
+];
+
+const app = document.querySelector('#app') || document.body;
+let subject = 'Biology';
+let chapter = 'All Chapters';
+let quiz = [];
+let current = 0;
+let score = 0;
+let answered = false;
+let selected = -1;
+let finished = false;
+
+document.head.insertAdjacentHTML('beforeend', `
+<meta name="theme-color" content="#090d18">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:#f5f7ff;font-family:Arial,sans-serif}
+#app{max-width:650px;margin:auto;padding:20px;min-height:100vh}
+header{text-align:center;padding:20px 5px 25px}
+.logo{font-size:30px;font-weight:900;letter-spacing:2px;color:#62d9ff}
+.tagline{font-size:13px;color:#a8b7ca;margin-top:9px}
+.sub{color:#8d9bb0;font-size:13px;margin-top:10px}
+.card{background:#141c2c;border:1px solid #26364d;border-radius:17px;padding:18px;margin:13px 0}
+h2{font-size:20px;margin:5px 0 15px}
+h3{font-size:16px;margin:5px 0 12px}
+p{line-height:1.5;color:#cbd5e1}
+button,select{width:100%;padding:14px;border:0;border-radius:11px;font-size:15px;font-weight:700}
+button{background:#39c9ed;color:#06121c;margin-top:10px}
+button.secondary{background:#26364d;color:#fff}
+button.option{background:#1c2940;color:#f3f6fc;text-align:left;margin:6px 0;border:1px solid #34445c}
+button.option.correct{background:#145b40;border:1px solid #35d99a;color:white}
+button.option.wrong{background:#702c3b;border:1px solid #ff7588;color:white}
+button:disabled{opacity:1}
+select{background:#202e43;color:white;margin:8px 0}
+.small{font-size:12px;color:#94a3b8}
+.progress{height:7px;background:#29364b;border-radius:9px;overflow:hidden;margin:12px 0}
+.bar{height:100%;background:#39c9ed;transition:width .2s}
+.feedback{background:#202e43;border-radius:12px;padding:13px;margin-top:12px;line-height:1.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid button{margin:0}
+footer{text-align:center;color:#718096;font-size:12px;padding:25px}
+</style>
+`);
+
+function renderHome() {
+  finished = false;
+  const chapters = ['All Chapters', ...new Set(questions.filter(q => q.subject === subject).map(q => q.chapter))];
+  app.innerHTML = `
+  <header>
+    <div class="logo">TARGET NEET</div>
+    <div class="tagline">bhai ne bola karne ka tou karne ka</div>
+    <div class="sub">CLASS 11 • PCB QUESTION BANK</div>
+  </header>
+  <div class="card">
+    <h2>Choose your subject</h2>
+    <div class="grid">
+      ${['Physics','Chemistry','Biology'].map(s => `<button class="${subject === s ? '' : 'secondary'}" data-subject="${s}">${s}</button>`).join('')}
+    </div>
+    <h3 style="margin-top:22px">Choose chapter</h3>
+    <select id="chapter">
+      ${chapters.map(c => `<option ${chapter === c ? 'selected' : ''}>${c}</option>`).join('')}
+    </select>
+    <p class="small">Questions available: ${questions.filter(q => q.subject === subject && (chapter === 'All Chapters' || q.chapter === chapter)).length}</p>
+    <button id="start">START QUIZ</button>
+  </div>
+  <div class="card">
+    <h3>About your quiz</h3>
+    <p>Class 11 Physics, Chemistry and Biology MCQs with answers and explanations.</p>
+    <button class="secondary" id="share">SHARE TARGET NEET APP</button>
+  </div>
+  <footer>Keep learning. Keep preparing. TARGET NEET.</footer>`;
+  app.querySelectorAll('[data-subject]').forEach(b => b.onclick = () => {
+    subject = b.dataset.subject;
+    chapter = 'All Chapters';
+    renderHome();
+  });
+  app.querySelector('#chapter').onchange = e => {
+    chapter = e.target.value;
+  };
+  app.querySelector('#start').onclick = startQuiz;
+  app.querySelector('#share').onclick = shareApp;
 }
 
-function showHome() {
-  clearInterval(timer);
-  $("home").classList.remove("hidden");
-  $("quiz").classList.add("hidden");
-  $("result").classList.add("hidden");
+async function shareApp() {
+  const url = 'https://github.com/wanimehran713-maker/TargetNEET/releases/latest/download/app-debug.apk';
+  const message = 'TARGET NEET\nbhai ne bola karne ka tou karne ka\n\nDownload the TARGET NEET app:\n' + url;
+  try {
+    await Share.share({ title: 'TARGET NEET', text: message, url });
+  } catch (e) {
+    if (navigator.share) {
+      await navigator.share({ title: 'TARGET NEET', text: message });
+    } else {
+      alert(message);
+    }
+  }
 }
 
 function startQuiz() {
-  clearInterval(timer);
-  index = 0;
+  quiz = questions.filter(q => q.subject === subject && (chapter === 'All Chapters' || q.chapter === chapter));
+  if (!quiz.length) return alert('No questions available in this chapter yet.');
+  current = 0;
   score = 0;
-  $("home").classList.add("hidden");
-  $("result").classList.add("hidden");
-  $("quiz").classList.remove("hidden");
-  showQuestion();
+  answered = false;
+  selected = -1;
+  finished = false;
+  renderQuestion();
 }
 
-function showQuestion() {
-  locked = false;
-  time = 60;
-
-  const list = questions[subject];
-  const q = list[index];
-
-  $("subjectName").textContent =
-    subject + " · Question " + (index + 1) + "/" + list.length;
-
-  $("question").textContent = q.q;
-  $("feedback").textContent = "";
-  $("explanation").textContent = "";
-  $("time").textContent = time;
-  $("next").classList.add("hidden");
-
-  $("options").innerHTML = q.o.map((option, i) =>
-    `<button class="option" data-answer="${i}">
-      ${String.fromCharCode(65+i)}. ${option}
-    </button>`
-  ).join("");
-
-  document.querySelectorAll(".option").forEach(button => {
-    button.addEventListener("click", () =>
-      answer(Number(button.dataset.answer))
-    );
+function renderQuestion() {
+  if (current >= quiz.length) return renderResult();
+  const q = quiz[current];
+  app.innerHTML = `
+  <header>
+    <div class="logo">TARGET NEET</div>
+    <div class="tagline">bhai ne bola karne ka tou karne ka</div>
+  </header>
+  <div class="card">
+    <div class="small">${subject.toUpperCase()} • ${q.chapter}</div>
+    <div class="progress"><div class="bar" style="width:${(current / quiz.length) * 100}%"></div></div>
+    <p class="small">Question ${current + 1} of ${quiz.length} • Score: ${score}</p>
+    <h2>${q.q}</h2>
+    ${q.o.map((o,i) => `<button class="option ${answered && i === q.a ? 'correct' : ''} ${answered && i === selected && i !== q.a ? 'wrong' : ''}" data-option="${i}" ${answered ? 'disabled' : ''}>${String.fromCharCode(65+i)}. ${o}</button>`).join('')}
+    ${answered ? `<div class="feedback"><b>${selected === q.a ? 'Correct answer!' : 'Not quite. Correct answer: ' + q.o[q.a]}</b><br>${q.e}</div><button id="next">${current === quiz.length - 1 ? 'SEE RESULT' : 'NEXT QUESTION'}</button>` : ''}
+    <button class="secondary" id="home">BACK TO HOME</button>
+  </div>`;
+  app.querySelectorAll('[data-option]').forEach(b => b.onclick = () => {
+    if (answered) return;
+    selected = Number(b.dataset.option);
+    answered = true;
+    if (selected === q.a) score++;
+    renderQuestion();
   });
-
-  timer = setInterval(() => {
-    time--;
-    $("time").textContent = time;
-    if (time <= 0) answer(-1);
-  }, 1000);
-}
-
-function answer(choice) {
-  if (locked) return;
-
-  locked = true;
-  clearInterval(timer);
-
-  const q = questions[subject][index];
-
-  document.querySelectorAll(".option").forEach((button, i) => {
-    button.disabled = true;
-
-    if (i === q.a) button.classList.add("correct");
-    else if (i === choice) button.classList.add("wrong");
+  app.querySelector('#next')?.addEventListener('click', () => {
+    current++;
+    answered = false;
+    selected = -1;
+    renderQuestion();
   });
-
-  if (choice === q.a) {
-    score++;
-    $("feedback").textContent = "✓ Correct!";
-  } else {
-    $("feedback").textContent =
-      choice === -1 ? "Time is up!" : "✗ Incorrect!";
-  }
-
-  $("explanation").textContent = q.e;
-  $("next").classList.remove("hidden");
-  $("next").textContent =
-    index === questions[subject].length - 1
-    ? "SEE RESULTS" : "NEXT QUESTION";
+  app.querySelector('#home').onclick = renderHome;
 }
 
-function nextQuestion() {
-  if (!locked) return;
-
-  index++;
-
-  if (index < questions[subject].length) {
-    showQuestion();
-  } else {
-    showResult();
-  }
+function renderResult() {
+  finished = true;
+  const percent = Math.round(score / quiz.length * 100);
+  app.innerHTML = `
+  <header>
+    <div class="logo">TARGET NEET</div>
+    <div class="tagline">bhai ne bola karne ka tou karne ka</div>
+  </header>
+  <div class="card" style="text-align:center">
+    <h2>Quiz completed!</h2>
+    <div style="font-size:48px;font-weight:900;color:#39c9ed">${score}/${quiz.length}</div>
+    <h3>${percent}% score</h3>
+    <p>Correct answers: ${score}<br>Incorrect answers: ${quiz.length - score}</p>
+    <button id="again">TRY AGAIN</button>
+    <button class="secondary" id="home">HOME</button>
+  </div>`;
+  app.querySelector('#again').onclick = startQuiz;
+  app.querySelector('#home').onclick = renderHome;
 }
 
-function showResult() {
-  $("quiz").classList.add("hidden");
-  $("result").classList.remove("hidden");
-
-  const total = questions[subject].length;
-  const percentage = Math.round(score / total * 100);
-
-  $("score").textContent = score + "/" + total;
-  $("percentage").textContent = percentage + "%";
-  $("message").textContent =
-    percentage === 100 ? "Excellent work!" : "Keep practising!";
-}
-
-document.querySelectorAll("[data-sub]").forEach(button => {
-  button.addEventListener("click", () => {
-    subject = button.dataset.sub;
-    startQuiz();
-  });
-});
-
-$("start").onclick = startQuiz;
-$("share").onclick = shareApp;
-$("navShare").onclick = shareApp;
-$("navHome").onclick = showHome;
-$("navQuiz").onclick = startQuiz;
-$("next").onclick = nextQuestion;
-$("again").onclick = startQuiz;
-$("homeBtn").onclick = showHome;
-$("shareResult").onclick = shareApp;
-
-showHome();
+renderHome();
